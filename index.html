@@ -777,7 +777,7 @@ function renderList(){
             <div class="ch-name">${d.orgao}</div>
             <div class="ch-sub">${d.nome}</div>
             ${(d.coordenador || d.naoRespondeu) ? `<div class="tags">
-              ${d.coordenador ? (allNucleos(d).length ? allNucleos(d).map(n=>`<span class="tag coord" title="${n.nucleoNome.replace(/"/g,'&quot;')}">Coordenador(a) do ${nucleoShort(n.nucleoNome)}</span><span class="tag nucleotipo">${isSedeNucleo(n.nucleoNome) ? 'Núcleo Sede' : 'Núcleo Especializado'}</span>`).join('') : `<span class="tag coord">Coordenador(a)</span>`) : ''}
+              ${d.coordenador ? (allNucleos(d).length ? allNucleos(d).map(n=>`<span class="tag coord" title="${n.nucleoNome.replace(/"/g,'&quot;')}">Coordenador(a) do ${nucleoShort(n.nucleoNome)}</span>${isSedeNucleo(n.nucleoNome) ? '' : `<span class="tag nucleotipo">Núcleo Especializado</span>`}`).join('') : `<span class="tag coord">Coordenador(a)</span>`) : ''}
               ${d.naoRespondeu ? `<span class="tag pendente" title="Não preencheu o formulário de atualização de contatos">Pendente</span>` : ''}
             </div>` : ''}
           </div>
